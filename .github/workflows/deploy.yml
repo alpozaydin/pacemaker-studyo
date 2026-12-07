@@ -6,8 +6,8 @@
 # published and the old site stays online. A run with nothing new does nothing and takes a few seconds.
 #
 # What starts a run:
-#   - an outside timer (cron-job.org) that calls the workflow_dispatch API every 5 minutes. This is the
-#     main trigger: GitHub's own schedule below is often delayed or skipped for hours.
+#   - the source repo's .github/workflows/publish.yml, which calls the workflow_dispatch API on every push
+#     to its main branch. This is the main trigger: GitHub's own schedule below is often delayed or skipped for hours.
 #   - GitHub's schedule, as a fallback (minutes chosen away from the busy start of the hour).
 #   - "Run workflow" in the Actions tab. Tick "force" to deploy again even when nothing changed.
 #
